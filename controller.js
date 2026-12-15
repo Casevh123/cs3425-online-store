@@ -1,4 +1,4 @@
-import db from './db.js';
+import db, {getCategories, getProductsByCategory} from './db.js';
 
 // database connection example
 export async function getDatabaseTest(req, res, next) {
@@ -48,4 +48,19 @@ export function getParameter(req, res) {
 
 	console.log(`Your parameter id is: ${parameter}`);
 	res.json({ message: 'Hello there!', parameter });
+}
+
+// Product browsing
+export async function getProducts(req, res) {
+	const categories = await getCategories();
+
+	const selectedCategory = req.query.category;
+
+	let products = [];
+
+	if (selectedCategory !== undefined) {
+		products = getProductsByCategory(selectedCategory);
+	}
+
+	res.render('products', { categories, products });
 }

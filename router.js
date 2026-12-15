@@ -20,4 +20,7 @@ router.post('/logout', controller.postLogout);
 // url parameter example
 router.get('/params/:id', controller.getParameter);
 
+// product browsing
+router.get('/products', controller.getProducts)
+
 export default router;

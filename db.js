@@ -40,4 +40,20 @@ pool.on('connection', (conn) => {
   });
 });
 
+export async function getCategories() {
+  const [rows] = await pool.execute(
+      "SELECT * FROM store_Category"
+  );
+
+  return rows;
+}
+
+export async function getProductsByCategory(category) {
+  const [rows] = await pool.execute(
+      `SELECT * FROM store_Product
+        WHERE category = ?`,
+      [category],
+  )
+}
+
 export default pool;
