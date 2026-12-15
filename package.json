@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env app.js",
-    "dev": "node --env-file=.env --watch app.js"
+    "dev": "node --env-file=.env --watch app.js",
+    "css": "tailwindcss -i ./src/input.css -o ./public/stylesheets/tailwind.css --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/stylesheets/tailwind.css --minify"
   },
   "dependencies": {
     "ejs": "^7.0.2",
@@ -13,5 +15,9 @@
     "http-errors": "^2.0.1",
     "morgan": "^1.12.1",
     "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
