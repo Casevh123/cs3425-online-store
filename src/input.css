@@ -1,1 +1,70 @@
 @import "tailwindcss";
+
+@theme inline {
+    --color-primary: var(--color-yellow-300);
+    --color-secondary: var(--color-black);
+
+    --color-background: var(--color-slate-100);
+    --color-surface: var(--color-white);
+
+    --color-foreground: var(--color-slate-800);
+    --color-muted: var(--color-yellow-200);
+    --color-border: var(--color-slate-300);
+
+    --color-danger: var(--color-red-600);
+    --color-success: var(--color-green-700);
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground min-h-screen flex flex-col;
+    }
+}
+
+@layer components {
+    .heading-page {
+        @apply text-2xl font-semibold;
+    }
+
+    .heading-section {
+        @apply text-lg font-semibold;
+    }
+
+    .body-text {
+        @apply text-base font-normal;
+    }
+
+    .caption-text {
+        @apply text-sm text-muted;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center
+        border rounded-md px-4 py-2
+        text-sm font-medium cursor-pointer
+        bg-white
+        hover:bg-black
+        transition-colors;
+    }
+
+    .data-table {
+        @apply w-full border-collapse text-sm;
+    }
+
+    .data-table th {
+        @apply bg-background px-4 py-3
+        text-left font-semibold;
+    }
+
+    .data-table td {
+        @apply border-b border-border px-4 py-3;
+    }
+
+    .data-table tbody tr:hover {
+        @apply bg-background;
+    }
+
+    /*.main {*/
+    /*    @apply bg-background text-foreground*/
+    /*}*/
+}

@@ -1,17 +1,26 @@
 <%- include('partials/header', { title: 'products' }); -%>
 
-<div class="w-full flex min-h-10 items-center border-1 border-black gap-2 p-2">
-    <% if (categories.length > 0) {
+<div class="main">
+    <h class="heading-page ml-5">Select a category</h>
+
+    <div class="w-full flex min-h-10 items-center gap-2 p-2 flex-wrap">
+        <% if (categories.length > 0) {
         categories.forEach((category) => { %>
-            <a href="/products?category=<%= category.name %>" class="border-1 inline-block border-black flex items-center justify-center p-1 hover:bg-black hover:text-white">
-                <span class="text-2xl text-amber-300">
+            <% if (category.name === selectedCategory) { %>
+                <a href="/products?category=<%= category.name %>" class="btn  bg-black text-primary">
                     <%= category.name %>
-                </span>
-            </a>
+                </a>
+            <% } else { %>
+                <a href="/products?category=<%= category.name %>" class="btn text-black hover:text-primary">
+                    <%= category.name %>
+                </a>
+            <% } %>
         <% })
-    }
- %>
+        }
+        %>
+    </div>
 </div>
+
 
 
 <%- include('partials/footer'); -%>

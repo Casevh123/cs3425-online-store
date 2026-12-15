@@ -53,7 +53,6 @@ export function getParameter(req, res) {
 // Product browsing
 export async function getProducts(req, res) {
 	const categories = await getCategories();
-
 	const selectedCategory = req.query.category;
 
 	let products = [];
@@ -62,5 +61,5 @@ export async function getProducts(req, res) {
 		products = getProductsByCategory(selectedCategory);
 	}
 
-	res.render('products', { categories, products });
+	res.render('products', { categories, products, selectedCategory });
 }
