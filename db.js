@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-//test
+
 // check for missing environment variables
 const missingConfiguration = ['USERNAME', 'PASSWORD']
   .filter((name) => !process.env[name]);
