@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'My orders' }); -%>
+
+<h1 class="heading-page">My orders</h1>
+<% if (!orders.length) { %>
+    <p>You have no orders.</p>
+<% } %>
+<% orders.forEach((order) => { %>
+    <section class="mt-5 overflow-x-auto">
+        <h2 class="heading-section">Order #<%= order.ID %> &middot; <%= order.status %></h2>
+        <p><%= order.orderTime %> &middot; Total $<%= order.total %></p>
+        <table class="data-table">
+            <thead><tr><th>Product ID</th><th>Name</th><th>Unit price</th><th>Quantity</th></tr></thead>
+            <tbody>
+            <% order.items.forEach((item) => { %>
+                <tr>
+                    <td><%= item.ID %></td><td><%= item.name %></td>
+                    <td>$<%= item.price %></td><td><%= item.quantity %></td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+    </section>
+<% }) %>
+
+<%- include('partials/footer'); -%>

@@ -43,12 +43,12 @@
         border rounded-md px-4 py-2
         text-sm font-medium cursor-pointer
         bg-white
-        hover:bg-black
+        hover:bg-black hover:text-primary whitespace-nowrap
         transition-colors;
     }
 
     .data-table {
-        @apply w-full border-collapse text-sm;
+        @apply w-full bg-white border-collapse text-sm;
     }
 
     .data-table th {
@@ -64,7 +64,27 @@
         @apply bg-background;
     }
 
-    /*.main {*/
-    /*    @apply bg-background text-foreground*/
-    /*}*/
+    .main {
+        @apply w-full max-w-6xl mx-auto p-5;
+    }
+
+    .account-form {
+        @apply flex flex-col gap-3 max-w-sm mt-4;
+    }
+
+    input, select {
+        @apply bg-white border border-slate-400 rounded px-2 py-1.5 max-w-full;
+    }
+
+    .account-form input {
+        @apply block w-full;
+    }
+
+    input[type="number"] {
+        @apply w-24;
+    }
+
+    nav a:hover {
+        @apply underline;
+    }
 }

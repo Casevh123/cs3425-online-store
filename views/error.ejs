@@ -1,7 +1,4 @@
-<%- include('partials/header', { title: 'Error' }); -%>
-
-<h1>Error: <%= error.message %></h1>
-<h2><%= error.status %></h2>
-<p><%= error.stack %></p>
-
+<%- include('partials/header', { title: 'Error', message: null }); -%>
+<h1 class="heading-page"><%= error.status === 404 ? 'Page not found' : 'Unable to complete your request' %></h1>
+<a href="/" class="underline">Return to the store</a>
 <%- include('partials/footer'); -%>

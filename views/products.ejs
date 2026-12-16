@@ -1,26 +1,52 @@
-<%- include('partials/header', { title: 'products' }); -%>
+<%- include('partials/header', { title: 'Products' }); -%>
 
-<div class="main">
-    <h class="heading-page ml-5">Select a category</h>
-
-    <div class="w-full flex min-h-10 items-center gap-2 p-2 flex-wrap">
-        <% if (categories.length > 0) {
-        categories.forEach((category) => { %>
-            <% if (category.name === selectedCategory) { %>
-                <a href="/products?category=<%= category.name %>" class="btn  bg-black text-primary">
-                    <%= category.name %>
-                </a>
-            <% } else { %>
-                <a href="/products?category=<%= category.name %>" class="btn text-black hover:text-primary">
-                    <%= category.name %>
-                </a>
-            <% } %>
-        <% })
-        }
-        %>
-    </div>
+<h1 class="heading-page">Select a category</h1>
+<div class="flex flex-wrap gap-2 mt-3 mb-6">
+    <% categories.forEach((category) => { %>
+        <a href="/products?category=<%= encodeURIComponent(category.name) %>"
+           class="btn <%= category.name === selectedCategory ? 'bg-black text-primary' : '' %>">
+            <%= category.name %>
+        </a>
+    <% }) %>
 </div>
 
-
+<% if (selectedCategory) { %>
+    <h2 class="heading-section"><%= selectedCategory %></h2>
+    <% if (!products.length) { %>
+        <p>No products in this category.</p>
+    <% } else { %>
+        <% if (!user) { %>
+            <p><a class="underline" href="/login">Log in</a> to add items to your cart.</p>
+        <% } %>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead><tr>
+                    <th>Product</th><th>Description</th><th>Price</th><th>Stock</th>
+                    <% if (user) { %><th>Quantity</th><% } %>
+                </tr></thead>
+                <tbody>
+                <% products.forEach((product) => { %>
+                    <tr>
+                        <td><%= product.name %></td>
+                        <td><%= product.description %></td>
+                        <td>$<%= product.price %></td>
+                        <td><%= product.stock %></td>
+                        <% if (user) { %>
+                            <td>
+                                <form action="/cart/add" method="post" class="flex gap-2">
+                                    <input type="hidden" name="category" value="<%= selectedCategory %>">
+                                    <input type="hidden" name="product" value="<%= product.ID %>">
+                                    <input type="number" name="quantity" aria-label="Quantity" min="1" value="1" required>
+                                    <button class="btn">Add to cart</button>
+                                </form>
+                            </td>
+                        <% } %>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+<% } %>
 
 <%- include('partials/footer'); -%>

@@ -1,13 +1,15 @@
-<%- include('partials/header', { title: title }); -%>
+<%- include('partials/header', { title: 'Login' }); -%>
 
-<form action="/login" method="POST">
-  <label for="username">Username:</label>
-  <input type="text" id="username" name="username" required>
-  <br>
-  <label for="password">Password:</label>
-  <input type="password" id="password" name="password" required>
-  <br>
-  <button type="submit">Login</button>
+<h1 class="heading-page"><%= employee ? 'Employee' : 'Customer' %> login</h1>
+<form method="post" class="account-form">
+    <label>Username <input name="username" maxlength="50" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <div>
+        <button class="btn">Login</button>
+        <% if (!employee) { %>
+            <a class="btn" href="/register">Register</a>
+        <% } %>
+    </div>
 </form>
 
 <%- include('partials/footer'); -%>

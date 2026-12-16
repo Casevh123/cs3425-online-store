@@ -1,0 +1,48 @@
+<%- include('partials/header', { title: 'Shopping cart' }); -%>
+
+<h1 class="heading-page">Shopping cart</h1>
+<% if (!items.length) { %>
+    <p>Your cart is empty.</p>
+<% } else { %>
+    <div class="overflow-x-auto">
+        <table class="data-table">
+            <thead><tr>
+                <th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th>
+            </tr></thead>
+            <tbody>
+            <% items.forEach((item) => { %>
+                <tr>
+                    <td>
+                        <%= item.name %>
+                        <% if (item.is_discontinued) { %>
+                            <p class="text-danger">Discontinued. Remove this item.</p>
+                        <% } else if (item.quantity > item.stock) { %>
+                            <p class="text-danger">Only <%= item.stock %> in stock.</p>
+                        <% } %>
+                    </td>
+                    <td>$<%= item.price %></td>
+                    <td>
+                        <form method="post" action="/cart/update" class="flex gap-2">
+                            <input type="hidden" name="product" value="<%= item.ID %>">
+                            <input type="number" name="quantity" aria-label="Quantity" min="1" value="<%= item.quantity %>" required>
+                            <button class="btn">Update</button>
+                        </form>
+                    </td>
+                    <td>$<%= item.subtotal %></td>
+                    <td>
+                        <form method="post" action="/cart/remove">
+                            <button class="btn" name="product" value="<%= item.ID %>">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <form method="post" action="/checkout" class="flex justify-end items-center gap-4 mt-4">
+        <strong>Total $<%= total.toFixed(2) %></strong>
+        <button class="btn">Checkout</button>
+    </form>
+<% } %>
+
+<%- include('partials/footer'); -%>

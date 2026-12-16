@@ -1,0 +1,68 @@
+<%- include('partials/header', { title: 'Manage products' }); -%>
+
+<h1 class="heading-page">Manage products</h1>
+<form method="get" class="flex flex-wrap gap-2 my-4">
+    <select name="product" aria-label="Product" required>
+        <option value="">Select a product</option>
+        <% products.forEach((p) => { %>
+            <option value="<%= p.ID %>" <%= product === p ? 'selected' : '' %>>
+                <%= p.name %> <%= p.is_discontinued ? '(discontinued)' : '' %>
+            </option>
+        <% }) %>
+    </select>
+    <button class="btn">View product</button>
+</form>
+
+<% if (product) { %>
+    <h2 class="heading-section"><%= product.name %></h2>
+    <p>Price $<%= product.price %> &middot; In stock <%= product.stock %> &middot; Suggested stock <%= product.suggested_stock %></p>
+    <div class="flex flex-wrap gap-5 my-4">
+        <form method="post" action="/employee/update">
+            <input type="hidden" name="product" value="<%= product.ID %>">
+            <label>New stock <input type="number" name="stock" min="0" required></label>
+            <button class="btn">Restock</button>
+        </form>
+        <form method="post" action="/employee/update">
+            <input type="hidden" name="product" value="<%= product.ID %>">
+            <label>New price <input type="number" name="price" min="0" step="0.01" required></label>
+            <button class="btn">Change price</button>
+        </form>
+    </div>
+
+    <h2 class="heading-section">Stock history</h2>
+    <div class="overflow-x-auto mb-5">
+        <table class="data-table">
+            <thead><tr><th>Time</th><th>Employee or purchase</th><th>Old stock</th><th>New stock</th></tr></thead>
+            <tbody>
+            <% history.forEach((row) => { if (row.new_stock != null) { %>
+                <tr>
+                    <td><%= row.changed %></td>
+                    <td><%= row.username || 'Order #' + row.orderID %></td>
+                    <td><%= row.old_stock ?? 'Initial' %></td>
+                    <td><%= row.new_stock %></td>
+                </tr>
+            <% } }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="heading-section">Price history</h2>
+    <div class="overflow-x-auto">
+        <table class="data-table">
+            <thead><tr><th>Time</th><th>Employee</th><th>Old price</th><th>New price</th><th>Change</th></tr></thead>
+            <tbody>
+            <% history.forEach((row) => { if (row.new_price != null) { %>
+                <tr>
+                    <td><%= row.changed %></td>
+                    <td><%= row.username %></td>
+                    <td><%= row.old_price == null ? 'Initial' : '$' + row.old_price %></td>
+                    <td>$<%= row.new_price %></td>
+                    <td><%= row.percentChange == null ? '—' : row.percentChange + '%' %></td>
+                </tr>
+            <% } }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+
+<%- include('partials/footer'); -%>
